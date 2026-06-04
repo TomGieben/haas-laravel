@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('profile_properties', function (Blueprint $table) {
             $table->id();
+            $table->string('key')->unique();
+            $table->string('label');
+            $table->string('value_type');
+            $table->json('config')->nullable();
+            $table->boolean('is_required')->default(false);
+            $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
         });
     }

@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('profile_property_values', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('profile_property_id')->constrained()->cascadeOnDelete();
+            $table->json('value')->nullable();
             $table->timestamps();
+
+            $table->unique(['user_id', 'profile_property_id']);
         });
     }
 
